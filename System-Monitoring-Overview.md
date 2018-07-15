@@ -112,13 +112,13 @@ have to do so, though I do not think this would be particularly difficult.
 
 - Changed password of grafana 'admin' user to our typical password
 
-Cron:
+#### Cron:
 
 - Configured using `crontab -e`
 
 - Currently a single script runs once every minute. This script only handles
 writing the number of active streams to the database.
 
-TODO:
+### TODO:
 
 - Move Grafana behind remote proxy Nginx server
