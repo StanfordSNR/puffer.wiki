@@ -1,5 +1,6 @@
-# Build and Deploy Puffer on Linux
-Puffer is a free, open-source "YouTube TV" built from scratch, operated as an open research platform for the community to train and validate video streaming, congestion control, and network prediction algorithms. Meanwhile, as a production-grade system with a large codebase and more than 100,000 users today, building Puffer locally is certainly a non-trivial task. You may want to focus only on the components that are of interest to you, and feel free to let us know in the [Google group](https://groups.google.com/forum/#!forum/puffer-stanford) if anything is not clear or what we can do to simplify the process.
+Puffer is a free, open-source "YouTube TV" built from scratch, operated as an open research platform for the community to train and validate video streaming, congestion control, and network prediction algorithms. 
+
+As a production-grade system with a large codebase and more than 100,000 users today, building Puffer locally is certainly a non-trivial task. You may want to focus only on the components that are of interest to you, and feel free to let us know in the [Google group](https://groups.google.com/forum/#!forum/puffer-stanford) if anything is not clear or what we can do to simplify the process.
 
 ## Prerequisite compilation
 
