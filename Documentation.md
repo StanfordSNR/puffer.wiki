@@ -2,7 +2,7 @@
 
 As a production-grade system with a large codebase and more than 100,000 users today, building Puffer locally is certainly a non-trivial task. You may want to focus only on the components that are of interest to you, and feel free to let us know in the [Google group](https://groups.google.com/forum/#!forum/puffer-stanford) if anything is not clear or what we can do to simplify the process.
 
-This documentation is only tested on Ubuntu 18.04, so we recommend building on Ubuntu >=18.04.
+This documentation has only been tested on Ubuntu 18.04, so we recommend building on Ubuntu >=18.04.
 
 ## Prerequisite compilation
 
@@ -47,7 +47,7 @@ Puffer's media server, which uses secure WebSocket to transmit video to clients,
 make -j
 ```
 
-## Web server (`src/portal`)
+## Web server
 Puffer's web server hosts the [website](https://puffer.stanford.edu) (including a Javascript video client) and authenticates users. Playing video locally through Puffer would require setting up both the web server and the media server (see below).
 
 1. Install pip3 (`python3-pip`) and use pip3 to install Python modules:
@@ -122,10 +122,10 @@ Puffer's web server hosts the [website](https://puffer.stanford.edu) (including 
 
     or configure a production web server (e.g., [Nginx](https://www.digitalocean.com/community/tutorials/how-to-set-up-django-with-postgres-nginx-and-gunicorn-on-ubuntu-18-04)).
 
-## Media server (`src/media-server`)
+## Media server
 
-## Add your own ABR algorithm (`src/abr`)
+## Add your own ABR algorithm
 
-## Monitoring system (`src/monitoring`)
+## Monitoring system
 
 ## Encoding pipeline
