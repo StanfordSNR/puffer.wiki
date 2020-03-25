@@ -1,8 +1,8 @@
-[Puffer](https://puffer.stanford.edu) is an open-source "YouTube TV" built from scratch, streaming live television channels for free over the Internet. It is operated as an open research platform for the community to design and validate adaptive bitrate (ABR) algorithms, congestion control, and network prediction algorithms. Please refer to our [research paper](https://puffer.stanford.edu/static/puffer/documents/puffer-paper.pdf) (*Community Award* winner at NSDI 2020) for more details.
+[Puffer](https://puffer.stanford.edu) is an open-source "YouTube TV" built from scratch, streaming live television channels for free over the Internet. We are also operating it as an open research platform for the community to design and validate adaptive bitrate (ABR) algorithms, congestion control, and network prediction algorithms. Please refer to our [research paper](https://www.usenix.org/conference/nsdi20/presentation/yan) (*Community Award* winner at NSDI 2020) for more details.
 
 As a production-grade system with a large codebase and more than 100,000 users today, building Puffer locally is certainly a non-trivial task. You may want to focus only on the components that are of interest to you, and feel free to let us know in the [Google group](https://groups.google.com/forum/#!forum/puffer-stanford) if anything is not clear or what we can do to simplify the process.
 
-This documentation has only been tested on Ubuntu 18.04, so we recommend building on Ubuntu >=18.04.
+This documentation has only been tested on Ubuntu 18.04, so we recommend building on Ubuntu 18.04 or a newer version.
 
 ## Prerequisite compilation
 
