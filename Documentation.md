@@ -15,7 +15,7 @@ This documentation has only been tested on Ubuntu 18.04, so we recommend buildin
     
     Unless otherwise specified, all the relative paths in this documentation refer to locations relative to `puffer/`.
 
-2. Install dependencies:
+2. Update package lists and install dependencies:
 
     ```
     automake
@@ -35,9 +35,11 @@ This documentation has only been tested on Ubuntu 18.04, so we recommend buildin
     libcrypto++-dev
     liba52-dev
     ffmpeg
-    cmake (to compile third_party/libwebm)
-    libpqxx >= 6.2.5 (by building https://github.com/jtv/libpqxx.git)
+    cmake
+    libpqxx == 6.2.5
     ```
+
+`libpqxx` needs to be built from https://github.com/jtv/libpqxx.git, and only version 6.2.5 is tested.
 
 3. Puffer's media server normally uses a secure WebSocket to transmit video to clients, which would require an SSL certificate to establish the connection. For simplicity, let's compile a non-secure WebSocket server without the need of an SSL certificate.
 
@@ -79,7 +81,7 @@ Puffer's web server hosts the [website](https://puffer.stanford.edu) (including 
     ```
     portal_settings:
       allowed_hosts:
-        - 127.0.0.1
+        - '*'
       debug: true
       secret_key: PUFFER_PORTAL_SECRET_KEY
     postgres_connection:
@@ -90,12 +92,12 @@ Puffer's web server hosts the [website](https://puffer.stanford.edu) (including 
       password: PUFFER_PORTAL_DB_KEY
     ws_base_port: 50000
     experiments:
-    - num_servers: 1
-      fingerprint:
-        abr: linear_bba
-        abr_config:
-          upper_reservoir: 0.9
-        cc: bbr
+      - num_servers: 1
+        fingerprint:
+          abr: linear_bba
+          abr_config:
+            upper_reservoir: 0.9
+          cc: cubic
     enable_logging: false
     ```
 
@@ -118,12 +120,12 @@ Puffer's web server hosts the [website](https://puffer.stanford.edu) (including 
 7. Start a development web server with
 
     ```
-    ./src/portal/manage.py runserver 127.0.0.1:8080
+    ./src/portal/manage.py runserver 0:8080
     ```
 
     Visit `127.0.0.1:8080` to verify that the home page of Puffer displays correctly, and you can sign up and log in.
 
-8. Download pre-recorded [TV clips](https://storage.googleapis.com/puffer-stanford-public/media-181230.tar.gz) for testing purpose; the NBC clip contains the longest video of more than 10 minutes. After uncompressing the tar file into, say,  `/home/media-181230`, you need to append the lines below to `src/settings.yml`:
+8. Download pre-recorded [TV clips](https://storage.googleapis.com/puffer-stanford-public/media-181230.tar.gz) (~7G) for testing purpose; the NBC clip contains the longest video of more than 10 minutes. After uncompressing the tar file into, say,  `/home/media-181230`, you need to append the lines below to `src/settings.yml`:
 
     ```
     media_dir: /home/media-181230
@@ -218,7 +220,8 @@ Puffer's web server hosts the [website](https://puffer.stanford.edu) (including 
 9. Finally, run Puffer's media server with
 
     ```
-    ./src/media-server/run_servers src/settings.yml
+    cd src/
+    ./media-server/run_servers settings.yml
     ```
 
     and click on "Watch TV" to play the pre-recorded TV clips.
