@@ -88,7 +88,7 @@ Puffer's web server hosts the [website](https://puffer.stanford.edu) (including 
     Make sure you are able to connect to the local Postgres database, e.g., by running
 
     ```
-    psql host=127.0.0.1 port=5432 dbname=puffer user=puffer password=<postgres password>
+    psql "host=127.0.0.1 port=5432 dbname=puffer user=puffer password=<postgres password>"
     ```
 
 3. Create environment variables to securely store your web server key and Postgres password. For instance, you may append two lines to `~/.bashrc`
