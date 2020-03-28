@@ -36,10 +36,10 @@ This documentation has only been tested on Ubuntu 18.04, so we recommend buildin
     liba52-dev
     ffmpeg
     cmake
-    libpqxx == 6.2.5
+    libpqxx >= 7.0.0
     ```
 
-`libpqxx` needs to be built from https://github.com/jtv/libpqxx.git, and only version 6.2.5 is tested.
+`libpqxx` needs to be built from https://github.com/jtv/libpqxx.git. You may refer to `.travis.Dockerfile` for how we install the dependencies.
 
 3. Puffer's media server normally uses a secure WebSocket to transmit video to clients, which would require an SSL certificate to establish the connection. For simplicity, let's compile a non-secure WebSocket server without the need of an SSL certificate.
 
@@ -49,22 +49,46 @@ This documentation has only been tested on Ubuntu 18.04, so we recommend buildin
     make -j CXXFLAGS='-DNONSECURE'
     ```
 
+Without the flag `-DNONSECURE`, a secure WebSocket server would be built, and you would have to run `make clean` and rebuild the non-secure WebSocket server before proceeding.
+
 ## Web server and media server
 Puffer's web server hosts the [website](https://puffer.stanford.edu) (including a JavaScript video client) and authenticates users. When an authenticated user starts playing a TV channel, the video client will establish a WebSocket connection to receive video from one of Puffer's media server, which runs one of a set of ABR or congestion control algorithms. Playing video locally through Puffer requires setting up both the web server and the media server.
 
 1. Install pip3 (`python3-pip`) and use pip3 to install required Python modules:
 
     ```
-    pip3 install django django[argon2] psycopg2-binary
+    pip3 install django django[argon2] psycopg2-binary influxdb
     ```
 
     Make sure Django's version is >= 2.1, and generate a random string to be used as the web 
     server key.
 
-2. Install PostgreSQL, which stores user information and experimental configuration (e.g., which ABR algorithms and what algorithm parameters are being tested). As an example throughout the documentation, let's configure it to run on `127.0.0.1:5432`, and create a database called `puffer` and a user `puffer` with all privileges. Make sure you are able to connect to the local Postgres database using the connection string:
+2. Install PostgreSQL (`postgresql`), which stores user information and experimental configuration (e.g., which ABR algorithms and what algorithm parameters are being tested). As an example throughout the documentation, let's configure it to run on `127.0.0.1:5432`, and create a database called `puffer` and a user `puffer` with all privileges. You may run
 
     ```
-    host=127.0.0.1 port=5432 dbname=puffer user=puffer password=<postgres password>
+    # install Postgres
+    $ sudo apt install postgresql
+
+    # switch to user "postgres" and access the Postgres command line interface
+    $ sudo -u postgres psql
+
+    # create a database "puffer"
+    postgres=# CREATE DATABASE puffer;
+
+    # create a user "puffer"
+    postgres=# CREATE USER puffer WITH PASSWORD '<postgres password>';
+
+    # grant all privileges of the database "puffer" to the user "puffer"
+    postgres=# GRANT ALL PRIVILEGES ON DATABASE puffer TO puffer
+
+    # exit the Postgres prompt
+    postgres=# \q
+    ```
+    
+    Make sure you are able to connect to the local Postgres database, e.g., by running
+
+    ```
+    psql host=127.0.0.1 port=5432 dbname=puffer user=puffer password=<postgres password>
     ```
 
 3. Create environment variables to securely store your web server key and Postgres password. For instance, you may append two lines to `~/.bashrc`
@@ -125,7 +149,7 @@ Puffer's web server hosts the [website](https://puffer.stanford.edu) (including 
 
     Visit `127.0.0.1:8080` to verify that the home page of Puffer displays correctly, and you can sign up and log in.
 
-8. Download pre-recorded [TV clips](https://storage.googleapis.com/puffer-stanford-public/media-181230.tar.gz) (~7G) for testing purpose; the NBC clip contains the longest video of more than 10 minutes. After uncompressing the tar file into, say,  `/home/media-181230`, you need to append the lines below to `src/settings.yml`:
+8. Download pre-recorded [TV clips](https://storage.googleapis.com/puffer-stanford-public/media-181230.tar.gz) (~7GB) for testing purpose; the NBC clip contains the longest video of more than 10 minutes. After uncompressing the tar file into, say,  `/home/media-181230`, you need to append the lines below to `src/settings.yml`:
 
     ```
     media_dir: /home/media-181230
@@ -242,3 +266,5 @@ virtual VideoFormat select_video_format() = 0;
 ## Data logging and monitoring system (TODO)
 
 ## Encoding pipeline (TODO)
+
+## Troubleshooting (TODO)
