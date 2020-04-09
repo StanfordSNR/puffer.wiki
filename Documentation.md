@@ -263,7 +263,59 @@ virtual VideoFormat select_video_format() = 0;
 
 `select_video_format` will be called when the `WebSocketServer` needs to determine a version (`VideoFormat`) of the next video chunk to serve the client. `LinearBBA` selects the version only based on client's current playback buffer level (`client_.video_playback_buf()`).
 
-## Data logging and monitoring system (TODO)
+## Data logging and monitoring system
+Puffer uses InfluxDB to record time-series data for analysis and monitoring purposes. In particular, the data contains each client's playback buffer level over time, timestamps when a video chunk is sent and acknowledged, and the size and SSIM of each chunk. 
+
+1. [Install InfluxDB](https://docs.influxdata.com/influxdb/v1.7/introduction/installation/)
+
+    ```
+    # add the InfluxData repository
+    wget -qO- https://repos.influxdata.com/influxdb.key | sudo apt-key add -
+    source /etc/lsb-release
+    echo "deb https://repos.influxdata.com/${DISTRIB_ID,,} ${DISTRIB_CODENAME} stable" | sudo tee /etc/apt/sources.list.d/influxdb.list
+
+    # install and start the InfluxDB service
+    sudo apt-get update && sudo apt-get install influxdb
+    sudo systemctl unmask influxdb.service
+    sudo systemctl start influxdb
+
+    # start InfluxDB automatically after reboots
+    sudo systemctl enable influxdb
+    ```
+
+    By default, InfluxDB runs on `127.0.0.1:8086`.
+
+2. Create a user `puffer` (see official [instructions](https://docs.influxdata.com/influxdb/v1.7/administration/authentication_and_authorization/)) and save the password in an environment variable `INFLUXDB_PASSWORD`.
+
+3. Verify the configuration of InfluxDB and create a database `puffer`
+
+    ```
+    # access InfluxDB shell
+    $ influx
+    # authenticate as the "puffer" user
+    > auth
+    username: puffer
+    password: <enter your influxdb password>
+    # create a database "puffer" to store Puffer data
+    > create database puffer
+    # check "puffer" database is created 
+    > show databases
+    ```
+
+4. Modify Puffer's YAML settings to start logging data in InfluxDB
+
+    ```
+    enable_logging: true
+    log_dir: /home/puffer/src/monitoring
+    influxdb_connection:  
+      host: 127.0.0.1
+      port: 8086
+      dbname: puffer
+      user: puffer
+      password: INFLUXDB_PASSWORD 
+    ```
+
+    Note that `enable_logging` is set to true now, and you may choose any directory as the `log_dir` to store intermediate results (e.g., `client_buffer.1.log`), which will be posted to InfluxDB asynchronously by `src/monitoring/log_reporter.cc`.
 
 ## Encoding pipeline (TODO)
 
