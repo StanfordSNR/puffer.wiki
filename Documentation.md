@@ -279,15 +279,35 @@ Puffer uses InfluxDB to record time-series data for analysis and monitoring purp
     sudo systemctl unmask influxdb.service
     sudo systemctl start influxdb
 
-    # start InfluxDB automatically after reboots
+    # [optional] start InfluxDB automatically after reboots
     sudo systemctl enable influxdb
     ```
 
     By default, InfluxDB runs on `127.0.0.1:8086`.
 
-2. Create a user `puffer` (see official [instructions](https://docs.influxdata.com/influxdb/v1.7/administration/authentication_and_authorization/)) and save the password in an environment variable `INFLUXDB_PASSWORD`.
+2. Set up authentication
 
-3. Verify the configuration of InfluxDB and create a database `puffer`
+    By default, authentication is disabled in InfluxDB's configuration file `/etc/influxdb/influxdb.conf`, but it is recommended to create an admin user and enable authentication.
+
+    Let's create an admin user `puffer`
+
+    ```
+    # access InfluxDB shell
+    $ influx
+    # create an admin user "puffer"
+    > CREATE USER puffer WITH PASSWORD '<influxdb password>' WITH ALL PRIVILEGES
+    ```
+    and modify `/etc/influxdb/influxdb.conf` to enable authentication by setting the `auth-enabled` option to `true` in the `[http]` section
+    ```
+    auth-enabled = true
+    ```
+
+    Next, save the InfluxDB password in an environment variable `INFLUXDB_PASSWORD`, and restart influxDB
+    ```
+    sudo systemctl restart influxdb
+    ```
+
+3. Verify the configuration and create a database `puffer`
 
     ```
     # access InfluxDB shell
@@ -295,7 +315,7 @@ Puffer uses InfluxDB to record time-series data for analysis and monitoring purp
     # authenticate as the "puffer" user
     > auth
     username: puffer
-    password: <enter your influxdb password>
+    password: <influxdb password>
     # create a database "puffer" to store Puffer data
     > create database puffer
     # check "puffer" database is created 
@@ -315,7 +335,7 @@ Puffer uses InfluxDB to record time-series data for analysis and monitoring purp
       password: INFLUXDB_PASSWORD 
     ```
 
-    Note that `enable_logging` is set to true now, and you may choose any directory as the `log_dir` to store intermediate results (e.g., `client_buffer.1.log`), which will be posted to InfluxDB asynchronously by `src/monitoring/log_reporter.cc`.
+    Note that `enable_logging` is set to `true` now. You may choose any directory as the `log_dir` to store intermediate results (e.g., `client_buffer.1.log`), which will be posted to InfluxDB asynchronously by `src/monitoring/log_reporter.cc`.
 
 ## Encoding pipeline (TODO)
 
