@@ -285,11 +285,9 @@ Puffer uses InfluxDB to record time-series data for analysis and monitoring purp
 
     By default, InfluxDB runs on `127.0.0.1:8086`.
 
-2. Set up authentication
+2. By default, InfluxDB authentication is disabled, but it is recommended to create an admin user and enable authentication.
 
-    By default, authentication is disabled in InfluxDB's configuration file `/etc/influxdb/influxdb.conf`, but it is recommended to create an admin user and enable authentication.
-
-    Let's create an admin user `puffer`
+    First, create an admin user `puffer`
 
     ```
     # access InfluxDB shell
@@ -297,12 +295,15 @@ Puffer uses InfluxDB to record time-series data for analysis and monitoring purp
     # create an admin user "puffer"
     > CREATE USER puffer WITH PASSWORD '<influxdb password>' WITH ALL PRIVILEGES
     ```
-    and modify `/etc/influxdb/influxdb.conf` to enable authentication by setting the `auth-enabled` option to `true` in the `[http]` section
+    
+    Next, modify `/etc/influxdb/influxdb.conf` to enable authentication by setting the `auth-enabled` option to `true` in the `[http]` section
     ```
-    auth-enabled = true
+    [http]
+      ...
+      auth-enabled = true
     ```
 
-    Next, save the InfluxDB password in an environment variable `INFLUXDB_PASSWORD`, and restart influxDB
+    Finally, restart InfluxDB for these changes to take effect. 
     ```
     sudo systemctl restart influxdb
     ```
@@ -317,10 +318,18 @@ Puffer uses InfluxDB to record time-series data for analysis and monitoring purp
     username: puffer
     password: <influxdb password>
     # create a database "puffer" to store Puffer data
-    > create database puffer
-    # check "puffer" database is created 
-    > show databases
+    > CREATE DATABASE puffer
+    # check if "puffer" database is created 
+    > SHOW DATABASES
     ```
+
+   If everything looks good, save the InfluxDB password in an environment variable `INFLUXDB_PASSWORD`, e.g., by adding a line to `~/.bashrc`
+
+    ```
+    export INFLUXDB_PASSWORD='<influxdb password>'
+    ```
+
+    and running `source ~/.bashrc`.
 
 4. Modify Puffer's YAML settings to start logging data in InfluxDB
 
