@@ -250,20 +250,7 @@ Puffer's web server hosts the [website](https://puffer.stanford.edu) (including 
 
     and click on "Watch TV" to play the pre-recorded TV clips.
 
-## Add your own ABR algorithm
-
-To add a new ABR algorithm to Puffer, please check out the existing ABR implementations in `src/abr`. Taking BBA as an example: We created new files `linear_bba.hh` and `linear_bba.cc` in `src/abr`, and made the new class `LinearBBA` inherit from class `ABRAlgo` and fill in two callback functions:
-
-```
-virtual void video_chunk_acked(Chunk &&) {}
-virtual VideoFormat select_video_format() = 0;
-```
-
-`video_chunk_acked` will be called by the `WebSocketServer` (in `src/media-server/ws_media_server.cc`) every time when a video chunk (`Chunk`) is acknowledged by a client, represented as a member variable `client_` of class `WebSocketClient`. It gives the new ABR algorithm an opportunity to maintain internal states; `LinearBBA` skips this callback as it is stateless.
-
-`select_video_format` will be called when the `WebSocketServer` needs to determine a version (`VideoFormat`) of the next video chunk to serve the client. `LinearBBA` selects the version only based on client's current playback buffer level (`client_.video_playback_buf()`).
-
-## Data logging and monitoring system
+## Logging data
 Puffer uses InfluxDB to record time-series data for analysis and monitoring purposes. In particular, the data contains each client's playback buffer level over time, timestamps when a video chunk is sent and acknowledged, and the size and SSIM of each chunk. 
 
 1. [Install InfluxDB](https://docs.influxdata.com/influxdb/v1.7/introduction/installation/)
@@ -345,6 +332,19 @@ Puffer uses InfluxDB to record time-series data for analysis and monitoring purp
     Note that `enable_logging` is set to `true` now. You may choose any folder as the `log_dir` to store intermediate results (e.g., `client_buffer.1.log`), which will be posted to InfluxDB asynchronously by `src/monitoring/log_reporter.cc`.
 
 ## Encoding pipeline (TODO)
+
+## How to add your own ABR algorithm
+
+To add a new ABR algorithm to Puffer, please check out the existing ABR implementations in `src/abr`. Taking BBA as an example: We created new files `linear_bba.hh` and `linear_bba.cc` in `src/abr`, and made the new class `LinearBBA` inherit from class `ABRAlgo` and fill in two callback functions:
+
+```
+virtual void video_chunk_acked(Chunk &&) {}
+virtual VideoFormat select_video_format() = 0;
+```
+
+`video_chunk_acked` will be called by the `WebSocketServer` (in `src/media-server/ws_media_server.cc`) every time when a video chunk (`Chunk`) is acknowledged by a client, represented as a member variable `client_` of class `WebSocketClient`. It gives the new ABR algorithm an opportunity to maintain internal states; `LinearBBA` skips this callback as it is stateless.
+
+`select_video_format` will be called when the `WebSocketServer` needs to determine a version (`VideoFormat`) of the next video chunk to serve the client. `LinearBBA` selects the version only based on client's current playback buffer level (`client_.video_playback_buf()`).
 
 ## About `settings.yml`
 
