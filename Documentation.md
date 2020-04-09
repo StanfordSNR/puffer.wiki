@@ -346,4 +346,8 @@ Puffer uses InfluxDB to record time-series data for analysis and monitoring purp
 
 ## Encoding pipeline (TODO)
 
+## About `settings.yml`
+
+* The `experiments` section is used to specify a list of experiments to run; each will be automatically assigned a unique ID (`expt_id`) and saved in PostgreSQL. In each experiment, you may specify as `num_servers` the number of media server processes running that experiment, and its parameters in `fingerprint`. You can set an ABR algorithm in `abr`, which will instantiate the corresponding ABR object (`WebSocketClient::init_abr_algo()` in `src/media-server/ws_client.cc`); you can also specify a congestion control algorithm in `cc`, which will be passed as a string to `setsockopt(IPPROTO_TCP, TCP_CONGESTION, <cc>)`.
+
 ## Troubleshooting (TODO)
