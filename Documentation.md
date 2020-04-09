@@ -285,13 +285,14 @@ Puffer uses InfluxDB to record time-series data for analysis and monitoring purp
 
     By default, InfluxDB runs on `127.0.0.1:8086`.
 
-2. By default, InfluxDB authentication is disabled, but it is recommended to create an admin user and enable authentication.
+2. InfluxDB has disabled authentication by default, but we recommend to create an admin user and enable authentication.
 
     First, create an admin user `puffer`
 
     ```
     # access InfluxDB shell
     $ influx
+
     # create an admin user "puffer"
     > CREATE USER puffer WITH PASSWORD '<influxdb password>' WITH ALL PRIVILEGES
     ```
@@ -308,30 +309,27 @@ Puffer uses InfluxDB to record time-series data for analysis and monitoring purp
     sudo systemctl restart influxdb
     ```
 
-3. Verify the configuration and create a database `puffer`
+3. Verify the authentication and create a database `puffer`
 
     ```
     # access InfluxDB shell
     $ influx
+
     # authenticate as the "puffer" user
     > auth
     username: puffer
     password: <influxdb password>
+
     # create a database "puffer" to store Puffer data
     > CREATE DATABASE puffer
-    # check if "puffer" database is created 
+
+    # check if "puffer" database has been created 
     > SHOW DATABASES
     ```
 
-   If everything looks good, save the InfluxDB password in an environment variable `INFLUXDB_PASSWORD`, e.g., by adding a line to `~/.bashrc`
+   If everything looks good, save the InfluxDB password in an environment variable `INFLUXDB_PASSWORD`.
 
-    ```
-    export INFLUXDB_PASSWORD='<influxdb password>'
-    ```
-
-    and running `source ~/.bashrc`.
-
-4. Modify Puffer's YAML settings to start logging data in InfluxDB
+4. Configure Puffer in `src/settings.yml` to start logging data into InfluxDB
 
     ```
     enable_logging: true
@@ -344,7 +342,7 @@ Puffer uses InfluxDB to record time-series data for analysis and monitoring purp
       password: INFLUXDB_PASSWORD 
     ```
 
-    Note that `enable_logging` is set to `true` now. You may choose any directory as the `log_dir` to store intermediate results (e.g., `client_buffer.1.log`), which will be posted to InfluxDB asynchronously by `src/monitoring/log_reporter.cc`.
+    Note that `enable_logging` is set to `true` now. You may choose any folder as the `log_dir` to store intermediate results (e.g., `client_buffer.1.log`), which will be posted to InfluxDB asynchronously by `src/monitoring/log_reporter.cc`.
 
 ## Encoding pipeline (TODO)
 
