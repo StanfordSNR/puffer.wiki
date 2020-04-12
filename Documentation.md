@@ -136,7 +136,7 @@ Puffer's web server hosts the [website](https://puffer.stanford.edu) (including 
 6. Serve static files (e.g., JavaScript and CSS) by creating a symbolic link to `third_party/dist-for-puffer`
 
     ```
-    ln -s third_party/dist-for-puffer src/portal/puffer/static/puffer/dist
+    ln -s ../../../../../third_party/dist-for-puffer/ src/portal/puffer/static/puffer/dist
     ```
 
     Make sure you have fetched git submodules (`./fetch-submodules.py`) to access the latest `third_party/dist-for-puffer`.
