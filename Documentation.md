@@ -149,10 +149,10 @@ Puffer's web server hosts the [website](https://puffer.stanford.edu) (including 
 
     Visit `127.0.0.1:8080` to verify that the home page of Puffer displays correctly, and you can sign up and log in.
 
-8. Download pre-recorded [TV clips](https://storage.googleapis.com/puffer-stanford-public/media-181230.tar.gz) (~7GB) for testing purpose; the NBC clip contains the longest video of more than 10 minutes. After uncompressing the tar file into, say,  `/home/media-181230`, you need to append the lines below to `src/settings.yml`:
+8. Download pre-recorded [TV clips](https://storage.googleapis.com/puffer-stanford-public/media-181230.tar.gz) (~7GB) for testing purpose; the NBC clip contains the longest video of more than 10 minutes. After uncompressing the tar file into, say,  `/home/ubuntu/media-181230`, you need to append the lines below to `src/settings.yml`:
 
     ```
-    media_dir: /home/media-181230
+    media_dir: /home/ubuntu/media-181230
     enforce_moving_live_edge: false
     channels:
       - abc
@@ -320,7 +320,7 @@ Puffer uses InfluxDB to record time-series data for analysis and monitoring purp
 
     ```
     enable_logging: true
-    log_dir: /home/puffer/src/monitoring
+    log_dir: /home/ubuntu/puffer/src/monitoring
     influxdb_connection:  
       host: 127.0.0.1
       port: 8086
@@ -329,7 +329,7 @@ Puffer uses InfluxDB to record time-series data for analysis and monitoring purp
       password: INFLUXDB_PASSWORD 
     ```
 
-    Note that `enable_logging` is set to `true` now. You may choose any folder as the `log_dir` to store intermediate results (e.g., `client_buffer.1.log`), which will be posted to InfluxDB asynchronously by `src/monitoring/log_reporter.cc`.
+    Note that `enable_logging` is set to `true` now. The `log_dir` must be the absolute path of `src/monitoring`; intermediate results (e.g., `client_buffer.1.log`) will be output to `log_dir` and posted to InfluxDB asynchronously by `src/monitoring/log_reporter.cc`.
 
 ## Encoding pipeline (TODO)
 
