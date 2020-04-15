@@ -125,7 +125,7 @@ Puffer's web server hosts the [website](https://puffer.stanford.edu) (including 
     enable_logging: false
     ```
 
-    The current settings let us run a single media server at port 50000, using the simplest ABR algorithm [BBA](http://yuba.stanford.edu/~nickm/papers/sigcomm2014-video.pdf). Data logging is disabled for now.
+    The current settings let us run a single media server at port 50000, using the simplest ABR algorithm [BBA](http://yuba.stanford.edu/~nickm/papers/sigcomm2014-video.pdf). Data logging is disabled for now (`enable_logging: false`). Do not replace `PUFFER_PORTAL_SECRET_KEY` and `PUFFER_PORTAL_DB_KEY` with your actual passwords; they are string literals used by Puffer to look for passwords in the environment variables.
 
 5. Apply Puffer's database schema to the Postgres database
 
@@ -329,7 +329,7 @@ Puffer uses InfluxDB to record time-series data for analysis and monitoring purp
       password: INFLUXDB_PASSWORD 
     ```
 
-    Note that `enable_logging` is set to `true` now, and `INFLUXDB_PASSWORD` is a literal string as it is (do not replace it with your actual InfluxDB password). The `log_dir` must be the absolute path to `src/monitoring`, where you should see `*.conf` files such as `client_buffer.conf`. `src/monitoring/log_reporter.cc` uses these `*.conf` files to interpret the log data output by media servers (e.g., `client_buffer.1.log`), and asynchronously posts the data to InfluxDB.
+    Note that `enable_logging` is set to `true` now, and do not replace`INFLUXDB_PASSWORD` with your actual InfluxDB password (it is a string literal referring to the environment variable's name). The `log_dir` must be the absolute path to `src/monitoring`, where you should see `*.conf` files such as `client_buffer.conf`. `src/monitoring/log_reporter.cc` uses these `*.conf` files to interpret the log data output by media servers (e.g., `client_buffer.1.log`), and asynchronously posts the data to InfluxDB.
 
 ## Encoding pipeline (TODO)
 
