@@ -79,7 +79,7 @@ Puffer's web server hosts the [website](https://puffer.stanford.edu) (including 
     postgres=# CREATE USER puffer WITH PASSWORD '<postgres password>';
 
     # grant all privileges of the database "puffer" to the user "puffer"
-    postgres=# GRANT ALL PRIVILEGES ON DATABASE puffer TO puffer
+    postgres=# GRANT ALL PRIVILEGES ON DATABASE puffer TO puffer;
 
     # exit the Postgres prompt
     postgres=# \q
