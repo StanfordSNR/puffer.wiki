@@ -10,7 +10,7 @@ This documentation has only been tested on Ubuntu 18.04.
     ```
     git clone https://github.com/StanfordSNR/puffer  
     cd puffer/
-    ./fetch-submodules.py
+    ./fetch_submodules.py
     ```
     
     Unless otherwise specified, all the relative paths in this documentation refer to locations relative to `puffer/`.
