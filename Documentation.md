@@ -239,7 +239,7 @@ Puffer's web server hosts the [website](https://puffer.stanford.edu) (including 
         present_delay_chunk: 300
     ```
 
-    where `enforce_moving_live_edge` allows for testing pre-recorded video (instead of live streaming), and the bitrate ladder of each channel must match what is pre-encoded in the media archive.
+    where `enforce_moving_live_edge` allows for testing pre-recorded video (instead of live streaming), and the bitrate ladder of each channel must match what is pre-encoded in the media archive. Note that univision has been removed from the player. 
 
 9. Finally, run Puffer's media server with
 
