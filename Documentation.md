@@ -149,7 +149,7 @@ Puffer's web server hosts the [website](https://puffer.stanford.edu) (including 
 
     Visit `127.0.0.1:8080` to verify that the home page of Puffer displays correctly, and you can sign up and log in.
 
-8. Download pre-recorded [TV clips](https://storage.googleapis.com/puffer-stanford-public/media-181230.tar.gz) (~7GB) for testing purpose; the NBC clip contains the longest video of more than 10 minutes. After uncompressing the tar file into, say,  `/home/ubuntu/media-181230`, you need to append the lines below to `src/settings.yml`:
+8. Download pre-recorded [TV clips](https://storage.googleapis.com/puffer-stanford-public/media-181230.tar.gz) (~7GB) for testing purpose. Among all the pre-recorded channels, the NBC channel has the longest video of more than 10 minutes. After uncompressing the tar file into, say,  `/home/ubuntu/media-181230`, you need to append the lines below to `src/settings.yml`:
 
     ```
     media_dir: /home/ubuntu/media-181230
@@ -239,7 +239,7 @@ Puffer's web server hosts the [website](https://puffer.stanford.edu) (including 
         present_delay_chunk: 300
     ```
 
-    where `enforce_moving_live_edge` allows for testing pre-recorded video (instead of live streaming), and the bitrate ladder of each channel must match what is pre-encoded in the media archive. Note that univision has been removed from the player. 
+    where `enforce_moving_live_edge` allows for testing pre-recorded video (instead of live streaming), and the bitrate ladder of each channel must match what is pre-encoded in the media archive.
 
 9. Finally, run Puffer's media server with
 
@@ -248,7 +248,7 @@ Puffer's web server hosts the [website](https://puffer.stanford.edu) (including 
     ./media-server/run_servers settings.yml
     ```
 
-    and click on "Watch TV" to play the pre-recorded TV clips.
+    and click on "Watch TV" to play the pre-recorded TV clips. Note that the pre-recorded channels may not match exactly the currently available channels in the player, so some channels (e.g., the CW) may not be playable.
 
 ## Logging data
 Puffer uses InfluxDB to record time-series data for analysis and monitoring purposes. In particular, the data contains each client's playback buffer level over time, timestamps when a video chunk is sent and acknowledged, and the size and SSIM of each chunk. 
