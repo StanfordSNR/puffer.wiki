@@ -350,4 +350,23 @@ virtual VideoFormat select_video_format() = 0;
 
 * The `experiments` section is used to specify a list of experiments to run; each will be automatically assigned a unique ID (`expt_id`) and saved in PostgreSQL. In each experiment, you may specify as `num_servers` the number of media server processes running that experiment, and its parameters in `fingerprint`. You can set an ABR algorithm in `abr`, which will instantiate the corresponding ABR object (`WebSocketClient::init_abr_algo()` in `src/media-server/ws_client.cc`); you can also specify a congestion control algorithm in `cc`, which will be passed as a string to `setsockopt(IPPROTO_TCP, TCP_CONGESTION, <cc>)`.
 
+  Example: To start two media server processes, with one running `linear_bba/bbr` (must enable TCP BBR on the OS first), and the other one running `puffer_ttp/bbr` (must download the TTP model trained on 2/2/2019 from our website):
+
+    ```
+    experiments:
+      - num_servers: 1
+        fingerprint:
+          abr: linear_bba
+          abr_config:
+            upper_reservoir: 0.9
+          cc: bbr
+      - num_servers: 1
+        fingerprint:
+          abr: puffer_ttp
+          abr_config:
+            model_dir: /path/to/puffer/ttp/models/bbr-20190202-1
+            rebuffer_length_coeff: 100
+          cc: bbr
+    ```
+
 ## Troubleshooting (TODO)
