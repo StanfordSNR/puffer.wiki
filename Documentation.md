@@ -125,7 +125,7 @@ Puffer's web server hosts the [website](https://puffer.stanford.edu) (including 
     enable_logging: false
     ```
 
-    The current settings let us run a single media server at port 50000, using the simplest ABR algorithm [BBA](http://yuba.stanford.edu/~nickm/papers/sigcomm2014-video.pdf). Data logging is disabled for now (`enable_logging: false`). Do **not** replace `PUFFER_PORTAL_SECRET_KEY` or `PUFFER_PORTAL_DB_KEY` with your actual password; they are string literals pointing Puffer to the correct environment variables.
+    The current settings let us run a single media server at port 50000, using the simplest ABR algorithm [BBA](http://yuba.stanford.edu/~nickm/papers/sigcomm2014-video.pdf) and Cubic for congestion control. Data logging is disabled for now (`enable_logging: false`). Do **not** replace `PUFFER_PORTAL_SECRET_KEY` or `PUFFER_PORTAL_DB_KEY` with your actual password; they are string literals pointing Puffer to the correct environment variables.
 
 5. Apply Puffer's database schema to the Postgres database
 
