@@ -39,7 +39,7 @@ This documentation has only been tested on Ubuntu 18.04.
     libpqxx >= 7.0.0
     ```
 
-`libpqxx` needs to be built from https://github.com/jtv/libpqxx.git. You may refer to `.travis.Dockerfile` for how we install the dependencies.
+    `libpqxx` needs to be built from https://github.com/jtv/libpqxx.git. You may refer to `.travis.Dockerfile` for how we install the dependencies.
 
 3. Puffer's media server normally uses a secure WebSocket to transmit video to clients, which would require an SSL certificate to establish the connection. For simplicity, let's compile a non-secure WebSocket server without the need of an SSL certificate.
 
@@ -49,7 +49,7 @@ This documentation has only been tested on Ubuntu 18.04.
     make -j CXXFLAGS='-DNONSECURE'
     ```
 
-Without the flag `-DNONSECURE`, a secure WebSocket server would be built, and you would have to run `make clean` and rebuild the non-secure WebSocket server before proceeding.
+    Without the flag `-DNONSECURE`, a secure WebSocket server would be built, and you would have to run `make clean` and rebuild the non-secure WebSocket server before proceeding.
 
 ## Web server and media server
 Puffer's web server hosts the [website](https://puffer.stanford.edu) (including a JavaScript video client) and authenticates users. When an authenticated user starts playing a TV channel, the video client will establish a WebSocket connection to receive video from one of Puffer's media server, which runs one of a set of ABR or congestion control algorithms. Playing video locally through Puffer requires setting up both the web server and the media server.
@@ -350,7 +350,7 @@ virtual VideoFormat select_video_format() = 0;
 
 * The `experiments` section is used to specify a list of experiments to run; each will be automatically assigned a unique ID (`expt_id`) and saved in PostgreSQL. In each experiment, you may specify as `num_servers` the number of media server processes running that experiment, and its parameters in `fingerprint`. You can set an ABR algorithm in `abr`, which will instantiate the corresponding ABR object (`WebSocketClient::init_abr_algo()` in `src/media-server/ws_client.cc`); you can also specify a congestion control algorithm in `cc`, which will be passed as a string to `setsockopt(IPPROTO_TCP, TCP_CONGESTION, <cc>)`.
 
-  Example: To start four media server processes, with two running `linear_bba/bbr` (must enable TCP BBR on the OS first), and the other two running `puffer_ttp/bbr` (must download the TTP model trained on 2/2/2019 from our website):
+    Example: To start four media server processes, with two running `linear_bba/bbr` (must enable TCP BBR on the OS first), and the other two running `puffer_ttp/bbr` (must download the TTP model trained on 2/2/2019 from our website):
 
     ```
     experiments:
