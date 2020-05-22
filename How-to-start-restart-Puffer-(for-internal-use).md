@@ -1,0 +1,158 @@
+###  Start Puffer for the first time
+1. Log into `tv-nuc`, and run
+
+    ```
+    cd ~/puffer/src/scripts
+
+    screen -S puffer2
+    ./run_udp_to_tcp.py abc nbc fox
+    <detach from session>
+
+    screen -S puffer3
+    ./run_udp_to_tcp.py cw
+    <detach from session>
+
+    screen -S puffer4
+    ./run_udp_to_tcp.py cbs pbs
+    <detach from session>
+    ```
+    Channels can be distributed across encoding machines differently as needed.
+2. Log into each of `puffer2`, `puffer3`, and `puffer4`, and run
+
+    ```
+    cd ~/puffer/src/wrappers
+    screen -S pipeline
+    rm -rf /dev/shm/media  # clean old media files in case there are
+    ./run_pipeline ../settings.yml
+    <detach from session>
+    ```
+    Each machine must have the correct `settings.yml`. E.g., to encode `abc`, `nbc`, and `fox` on `puffer2`:
+    ```
+    channels:
+      - abc
+      - nbc
+      - fox
+    media_dir: /dev/shm/media
+    remote_media_server:
+      host: 171.64.65.88
+      port: 61000
+      media_dir: /dev/shm/media
+    enable_logging: true
+    influxdb_connection:
+      host: 171.64.65.88
+      port: 8086
+      dbname: puffer
+      user: puffer
+      password: INFLUXDB_PASSWORD
+    channel_configs:
+      nbc:
+        live: true
+        video:
+          1920x1080: [22, 24]
+          1280x720: [20, 22, 24, 26]
+          854x480: [24, 26]
+          640x360: [24]
+          426x240: [26]
+        audio:
+          - 128k
+          - 64k
+          - 32k
+        present_delay_chunk: 300
+        decoder_args: 0x31 0x34 1080i30 60 900 10248 --tcp 171.64.90.125:60002
+      fox:
+        live: true
+        video:
+          1280x720: [20, 22, 24, 26]
+          854x480: [22, 24, 26]
+          640x360: [24, 26]
+          426x240: [26]
+        audio:
+          - 128k
+          - 64k
+          - 32k
+        present_delay_chunk: 300
+        decoder_args: 0x31 0x34 720p60 120 900 10248 --tcp 171.64.90.125:60003
+      ion:
+        live: true
+        video:
+          1280x720: [20, 22, 24, 26]
+          854x480: [22, 24, 26]
+          640x360: [24, 26]
+          426x240: [26]
+        audio:
+          - 128k
+          - 64k
+          - 32k
+        present_delay_chunk: 300
+        decoder_args: 0x31 0x34 720p60 120 900 10248 --tcp 171.64.90.125:60004
+      abc:
+        live: true
+        video:
+          1280x720: [20, 22, 24, 26]
+          854x480: [22, 24, 26]
+          640x360: [24, 26]
+          426x240: [26]
+        audio:
+          - 128k
+          - 64k
+          - 32k
+        present_delay_chunk: 300
+        decoder_args: 0x31 0x34 720p60 120 900 10248 --tcp 171.64.90.125:60008
+      cbs:
+        live: true
+        video:
+          1920x1080: [22, 24]
+          1280x720: [20, 22, 24, 26]
+          854x480: [24, 26]
+          640x360: [24]
+          426x240: [26]
+        audio:
+          - 128k
+          - 64k
+          - 32k
+        present_delay_chunk: 300
+        decoder_args: 0x31 0x34 1080i30 60 900 10248 --tcp 171.64.90.125:60006
+      pbs:
+        live: true
+        video:
+          1920x1080: [22, 24]
+          1280x720: [20, 22, 24, 26]
+          854x480: [24, 26]
+          640x360: [24]
+          426x240: [26]
+        audio:
+          - 128k
+          - 64k
+          - 32k
+        present_delay_chunk: 300
+        decoder_args: 0x31 0x34 1080i30 60 900 10248 --tcp 171.64.90.125:60007
+      cw:
+        live: true
+        video:
+          1920x1080: [22, 24]
+          1280x720: [20, 22, 24, 26]
+          854x480: [24, 26]
+          640x360: [24]
+          426x240: [26]
+        audio:
+          - 128k
+          - 64k
+          - 32k
+        present_delay_chunk: 300
+        decoder_args: 0x31 0x34 1080i30 60 900 10248 --tcp 171.64.90.125:60005
+    ```
+    Only the `channels` section needs to be adapted for `puffer3` and `puffer4`. Note that the `remote_media_server` must match the `file_receiver` to be run on `puffer`.
+
+3. Log into `puffer`, and run
+
+    ```
+    screen -S file-receiver
+    cd ~/puffer/src/forwarder
+    ./file_receiver 61000 /dev/shm/media/tmp/
+    <detach from session>
+    
+    screen -S media-server
+    cd ~/puffer/src/scripts
+    ./run_servers_and_cl.py ../settings.yml --save-log
+    <detach from session>
+    ```
