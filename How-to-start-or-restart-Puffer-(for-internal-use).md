@@ -1,5 +1,6 @@
 ###  Start Puffer for the first time
-1. Log into `tv-nuc`, and run
+
+1. Log into machine `tv-nuc`, and run
 
     ```
     cd ~/puffer/src/scripts
@@ -17,12 +18,12 @@
     <detach from session>
     ```
     Channels can be distributed across encoding machines differently as needed.
-2. Log into each of `puffer2`, `puffer3`, and `puffer4`, and run
+2. Log into each of the machines `puffer2`, `puffer3`, and `puffer4`, and run
 
     ```
     cd ~/puffer/src/wrappers
     screen -S pipeline
-    rm -rf /dev/shm/media  # clean old media files in case there are
+    rm -rf /dev/shm/media  # must clean up old media files if there are
     ./run_pipeline ../settings.yml
     <detach from session>
     ```
@@ -143,7 +144,7 @@
     ```
     Only the `channels` section needs to be adapted for `puffer3` and `puffer4`. Note that the `remote_media_server` must match the `file_receiver` to be run on `puffer`.
 
-3. Log into `puffer`, and run
+3. Log into machine `puffer`, and run
 
     ```
     screen -S file-receiver
@@ -153,6 +154,21 @@
     
     screen -S media-server
     cd ~/puffer/src/scripts
+    rm -rf /dev/shm/media  # must clean up old media files if there are
     ./run_servers_and_cl.py ../settings.yml --save-log
     <detach from session>
     ```
+
+### Restart Puffer
+
+1. Log into machine `tv-nuc`, stop and restart all `run_udp_to_tcp.py`.
+2. Log into machine `puffer`
+    1. Remove the folder `/dev/shm/media`
+    2. Restart `file_receiver`
+3. Log into each of the machines `puffer2`, `puffer3`, and `puffer4`, and run
+    1. Remove the folder `/dev/shm/media`
+    2. Restart `run_pipeline`
+4. Log into machine `puffer` again
+    1. Verify that all channels have their own folders in `/dev/shm/media`
+    2. Restart `run_servers_and_cl.py`
+    3. Wait and check if channels are resumed on the website
