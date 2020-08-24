@@ -13,7 +13,7 @@ This documentation has only been tested on Ubuntu 18.04.
     ./fetch_submodules.py
     ```
     
-    Unless otherwise specified, all the relative paths in this documentation refer to locations relative to `puffer/`.
+    Unless otherwise specified, all the relative paths in this documentation refer to locations relative to `puffer/`, which we assume resides in your home directory `~`.
 
 2. Update package lists and install dependencies:
 
@@ -331,7 +331,39 @@ Puffer uses InfluxDB to record time-series data for analysis and monitoring purp
 
     Note that `enable_logging` is set to `true` now, and do **not** replace `INFLUXDB_PASSWORD` with your actual InfluxDB password (it is a string literal pointing Puffer to the environment variable). The `log_dir` must be the absolute path to `src/monitoring`, where you should see `*.conf` files such as `client_buffer.conf`. `src/monitoring/log_reporter.cc` uses these `*.conf` files to interpret the log data output by media servers (e.g., `client_buffer.1.log`), and asynchronously posts the data to InfluxDB.
 
-## Encoding pipeline (TODO)
+## Encode pre-recorded video for streaming
+Besides the provided [TV clips](https://storage.googleapis.com/puffer-stanford-public/media-181230.tar.gz), you may encode any other video into the format and folder hierarchy accepted by Puffer. However, Puffer currently only offers scripts for the conversion of `.ts` ([MPEG transport stream](https://en.wikipedia.org/wiki/MPEG_transport_stream)) files.
+
+Suppose that we want to convert [leno.ts](https://storage.googleapis.com/puffer-stanford-public/leno.ts) into the directory `/home/ubuntu/leno-show`.
+
+1. Change to `/home/ubuntu/leno-show` and create a YAML file `leno.yml` for the purpose of encoding. We specify in the YAML file that we want to encode `leno.ts` into two video qualities and three audio qualities.
+    ```
+    media_dir: /home/ubuntu/leno-show
+    channels:
+      - leno
+    channel_configs:
+      leno:
+        video:
+          1920x1080: [23]
+          1280x720: [23]
+        audio:
+          - 128k
+          - 64k
+          - 32k
+    enable_logging: false
+    ```
+
+2. Run `~/puffer/src/wrappers/run_pipeline leno.yml --no-decoder`. This will create a folder `leno` within `/home/ubuntu/leno-show`.
+
+3. In another terminal, run
+    ```
+    cat leno.ts | ~/puffer/src/atsc/decoder 0x21 0x24 1080i30 60 900 10248 leno/working/video-raw/ leno/working/audio-raw/ --tmp leno/tmp/raw
+    ```
+    Run `decoder` without parameters to see its usage message and the required information (as above) was found in the output of `ffprobe leno.ts`.
+
+4. Wait for `run_pipeline` to stop printing messages to the terminal and kill both programs. Now the conversion completes and the folder `leno` works just like the other channels in the [TV clips](https://storage.googleapis.com/puffer-stanford-public/media-181230.tar.gz).
+
+5. To stream `leno` from Puffer's player page, modify `~/puffer/src/portal/puffer/templates/puffer/player.html` and add a new channel named `leno`. The encoding specs in `leno.yml` will also need to be copied into the primary `settings.yml`.
 
 ## How to add your own ABR algorithm
 
