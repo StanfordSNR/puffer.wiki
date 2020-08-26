@@ -331,7 +331,7 @@ Puffer uses InfluxDB to record time-series data for analysis and monitoring purp
 
     Note that `enable_logging` is set to `true` now, and do **not** replace `INFLUXDB_PASSWORD` with your actual InfluxDB password (it is a string literal pointing Puffer to the environment variable). The `log_dir` must be the absolute path to `src/monitoring`, where you should see `*.conf` files such as `client_buffer.conf`. `src/monitoring/log_reporter.cc` uses these `*.conf` files to interpret the log data output by media servers (e.g., `client_buffer.1.log`), and asynchronously posts the data to InfluxDB.
 
-## Encode recorded video or use live feeds for streaming
+## Encode recorded video for streaming
 Besides the provided [TV clips](https://storage.googleapis.com/puffer-stanford-public/media-181230.tar.gz), you may encode any other video into the format and folder hierarchy accepted by Puffer. However, Puffer currently only offers scripts for the conversion of `.ts` ([MPEG transport stream](https://en.wikipedia.org/wiki/MPEG_transport_stream)) files.
 
 Suppose that we want to convert [leno.ts](https://storage.googleapis.com/puffer-stanford-public/leno.ts) into the directory `/home/ubuntu/leno-show`.
@@ -365,7 +365,10 @@ Suppose that we want to convert [leno.ts](https://storage.googleapis.com/puffer-
 
 5. To stream `leno` from Puffer's player page, modify `~/puffer/src/portal/puffer/templates/puffer/player.html` and add a new channel named `leno`. The encoding specs in `leno.yml` will also need to be copied into the primary `settings.yml`.
 
-Streaming live feeds is more complex. You will need to have your live feeds output transport stream in real time to our `decoder` program. Instead of piping a `.ts` file into the `decoder`, the `decoder` also takes an optional parameter `--tcp <IP>:<port>`, where the IP and port are the address from which it reads the transport stream in real time.
+# Use live feeds for streaming
+Streaming live feeds is more complex. You will need to have your live feeds output transport stream in real time to our `decoder` program. Instead of piping a `.ts` file into the `decoder` as described above, the `decoder` also takes an optional parameter `--tcp <IP>:<port>`, where the IP and port are the address from which it is able to read the transport stream in real time over a TCP connection.
+
+Puffer receives the channels with a VHF/UHF TV antenna connected to a Blonder Tongue AQT8-IP receiver, which demodulates the MPEG-2 transport stream and encapsulates it into UDP datagrams. We then forward the UDP datagrams over a TCP connection using `src/forwarder/udp_to_tcp`, which allows the `decoder` to read from with the `--tcp` option.
 
 ## How to add your own ABR algorithm
 
