@@ -172,3 +172,7 @@
     1. Verify that all channels have their own folders in `/dev/shm/media`
     2. Restart `run_servers_and_cl.py`
     3. Wait and check if channels are resumed on the website
+
+### Troubleshooting
+
+- If system performance metrics such as CPU load are missing on Grafana for a server, then log into that machine and run `sudo systemctl restart collectd`.
