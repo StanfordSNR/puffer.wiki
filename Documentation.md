@@ -336,7 +336,7 @@ Besides the provided [TV clips](https://storage.googleapis.com/puffer-stanford-p
 
 Suppose that we want to convert [leno.ts](https://storage.googleapis.com/puffer-stanford-public/leno.ts) into the directory `/home/ubuntu/leno-show`.
 
-1. Change to `/home/ubuntu/leno-show` and create a YAML file `leno.yml` for the purpose of encoding. We specify in the YAML file that we want to encode `leno.ts` into two video qualities and three audio qualities.
+1. Change directory to `/home/ubuntu/leno-show` and create a YAML file `leno.yml` for the purpose of encoding. We specify in the YAML file that we want to encode `leno.ts` into two video qualities and three audio qualities. The `decoder_args` stores the arguments to run `decoder`, which is executed as a child process of `run_pipeline` (described below).
     ```
     media_dir: /home/ubuntu/leno-show
     channels:
@@ -351,15 +351,16 @@ Suppose that we want to convert [leno.ts](https://storage.googleapis.com/puffer-
           - 64k
           - 32k
     enable_logging: false
+    decoder_args: 0x21 0x24 1080i30 60 900 10248 --tcp 127.0.0.1:60000
     ```
 
-2. Run `~/puffer/src/wrappers/run_pipeline leno.yml --no-decoder`. This will create a folder `leno` within `/home/ubuntu/leno-show`.
+2. In one terminal, run
+    ```
+    nc -l -p 60000 < leno.ts
+    ```
+   which creates a `nc` process that listens on port 60000.
 
-3. In another terminal, run
-    ```
-    cat leno.ts | ~/puffer/src/atsc/decoder 0x21 0x24 1080i30 60 900 10248 leno/working/video-raw/ leno/working/audio-raw/ --tmp leno/tmp/raw
-    ```
-    Run `decoder` without parameters to see its usage message and the required information (as above) was found in the output of `ffprobe leno.ts`.
+3. Run `~/puffer/src/wrappers/run_pipeline leno.yml` in another terminal. `run_pipeline` starts a `decoder` process with the specified `decoder_args`, such that `decoder` connects to `127.0.0.1:60000` using TCP and receives the `leno.ts` file transferred by `nc`.
 
 4. Wait for `run_pipeline` to stop printing messages to the terminal and kill both programs. Now the conversion completes and the folder `leno` works just like the other channels in the [TV clips](https://storage.googleapis.com/puffer-stanford-public/media-181230.tar.gz).
 
