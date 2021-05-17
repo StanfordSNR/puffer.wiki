@@ -173,6 +173,31 @@
     2. Restart `run_servers_and_cl.py`
     3. Wait and check if channels are resumed on the website
 
+### Collect additional video files
+
+1. Log into machine `tv-nuc` and run each of the command below for sufficiently long
+    ```
+    nc -u -l 50002 > nbc.ts
+    nc -u -l 50003 > fox.ts
+    nc -u -l 50005 > cw.ts
+    nc -u -l 50006 > cbs.ts
+    nc -u -l 50007 > pbs.ts
+    nc -u -l 50008 > abc.ts
+    ```
+2. Use FFmpeg to trim the video to a desired length, e.g.,
+    ```
+    ffmpeg -i nbc.ts -ss 00:00:10 -t 600 -c copy -streamid 0:0x31 -streamid 1:0x34 nbc-10m.ts
+    ```
+
+3. Run `nc -l -p 60002 < ~/Videos/ts-clips/nbc-10m.ts` in one terminal, and replace `--tcp 171.64.90.125:60002` in the `settings.yml` with `--tcp 127.0.0.1:60002`.
+
+4. In another terminal,
+    ```
+    cd ~/puffer/src/wrappers
+    ./run_pipeline ../settings.yml
+    ```
+    which encodes the .ts file into Puffer-compatible files in `media_dir` (as specified in the `settings.yml`).
+
 ### Troubleshooting
 
 - If system performance metrics such as CPU load are missing on Grafana for a server, then log into that machine and run `sudo systemctl restart collectd`.
