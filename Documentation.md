@@ -338,7 +338,7 @@ For instance, if you would like to test longer videos, you can [download](https:
 
 1. Suppose that we want to convert leno.ts into the directory `/home/ubuntu/leno-show`, for which we need to create a YAML file `leno.yml` first. We specify in the YAML file that we would like to encode `leno.ts` into two video qualities and three audio qualities.
 
-    The `decoder_args` stores the arguments that are going to be passed to `decoder` (check out its usage). The `decoder_args` we are using for the six channels in production can be found in `puffer/src/scripts/run_udp_to_tcp.py`, and you only need to change the IP address after `--tcp` to 127.0.0.1 in order to encode a channel's .ts file locally.
+    The `decoder_args` stores the arguments that are going to be passed to `decoder` (check out its usage). The `decoder_args` we are using for the six channels in production can be found in the settings.yml [here](https://github.com/StanfordSNR/puffer/wiki/Notes-for-Puffer-staff), and you only need to change the IP address after `--tcp` to 127.0.0.1 in order to encode a channel's .ts file locally.
 
     ```
     media_dir: /home/ubuntu/leno-show
