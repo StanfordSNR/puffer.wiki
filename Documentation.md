@@ -332,11 +332,13 @@ Puffer uses InfluxDB to record time-series data for analysis and monitoring purp
     Note that `enable_logging` is set to `true` now, and do **not** replace `INFLUXDB_PASSWORD` with your actual InfluxDB password (it is a string literal pointing Puffer to the environment variable). The `log_dir` must be the absolute path to `src/monitoring`, where you should see `*.conf` files such as `client_buffer.conf`. `src/monitoring/log_reporter.cc` uses these `*.conf` files to interpret the log data output by media servers (e.g., `client_buffer.1.log`), and asynchronously posts the data to InfluxDB.
 
 ## Encode recorded video for streaming
-Besides the provided [TV clips](https://storage.googleapis.com/puffer-stanford-public/media-181230.tar.gz), you may encode any other video into the format and folder hierarchy accepted by Puffer. However, Puffer currently only offers scripts for the conversion of `.ts` ([MPEG transport stream](https://en.wikipedia.org/wiki/MPEG_transport_stream)) files.
+Besides the provided [TV clips](https://storage.googleapis.com/puffer-stanford-public/media-181230.tar.gz), you may encode any other video into the format and folder hierarchy accepted by Puffer. However, Puffer only provides the scripts for converting `.ts` ([MPEG transport stream](https://en.wikipedia.org/wiki/MPEG_transport_stream)) files.
 
-Suppose that we want to convert [leno.ts](https://storage.googleapis.com/puffer-stanford-public/leno.ts) into the directory `/home/ubuntu/leno-show`.
+For instance, if you would like to test longer videos, you can [download](https://storage.googleapis.com/puffer-stanford-public/ts-10m-210516.tar.gz) the additional .ts files we collected, where each .ts file is 10 minutes long. Before doing that though, we encourage you to download a smaller .ts file [leno.ts](https://storage.googleapis.com/puffer-stanford-public/leno.ts) and follow the steps below first.
 
-1. Change directory to `/home/ubuntu/leno-show` and create a YAML file `leno.yml` for the purpose of encoding. We specify in the YAML file that we want to encode `leno.ts` into two video qualities and three audio qualities. The `decoder_args` stores the arguments to run `decoder`, which is executed as a child process of `run_pipeline` (described below).
+1. Suppose that we want to convert leno.ts into the directory `/home/ubuntu/leno-show`, for which we need to create a YAML file `leno.yml` first. We specify in the YAML file that we would like to encode `leno.ts` into two video qualities and three audio qualities.
+
+The `decoder_args` stores the arguments that are going to be passed to `decoder` (check out its usage). The `decoder_args` we are using for the six channels in production can be found in `puffer/src/scripts/run_udp_to_tcp.py`, and you only need to change the IP address after `--tcp` to 127.0.0.1 in order to encode a channel's .ts file locally.
     ```
     media_dir: /home/ubuntu/leno-show
     channels:
@@ -360,7 +362,7 @@ Suppose that we want to convert [leno.ts](https://storage.googleapis.com/puffer-
     ```
    which creates a `nc` process that listens on port 60000.
 
-3. Run `~/puffer/src/wrappers/run_pipeline leno.yml` in another terminal. `run_pipeline` starts a `decoder` process with the specified `decoder_args`, such that `decoder` connects to `127.0.0.1:60000` using TCP and receives the `leno.ts` file transferred by `nc`.
+3. Run `~/puffer/src/wrappers/run_pipeline leno.yml` in another terminal. `run_pipeline` will start a `decoder` process with the given `decoder_args`, such that the `decoder` connects to `127.0.0.1:60000` using TCP, and receives and decodes the `leno.ts` file transferred from `nc`.
 
 4. Wait for `run_pipeline` to stop printing messages to the terminal and kill both programs. Now the conversion completes and the folder `leno` works just like the other channels in the [TV clips](https://storage.googleapis.com/puffer-stanford-public/media-181230.tar.gz).
 
@@ -416,5 +418,6 @@ virtual VideoFormat select_video_format() = 0;
     ```
     To solve the issue, increase the limit (temporarily) with
     ```
-    sudo sysctl fs.inotify.max_user_instances=<LARGE VALUE>
+    sudo sysctl -w fs.inotify.max_user_instances=<LARGE VALUE>
+    sudo sysctl -w fs.inotify.max_user_watches=<LARGE VALUE>
     ```
