@@ -405,3 +405,15 @@ virtual VideoFormat select_video_format() = 0;
             rebuffer_length_coeff: 100
           cc: bbr
     ```
+
+## Troubleshooting
+
+* Since Puffer's `notifier` leverages `inotify` to monitor file system events, the below error may occur if the file watch limit of `inotify` is too low:
+    ```
+    terminate called after throwing an instance of 'unix_error'
+      what():  inotify_init: Too many open files
+    ```
+    To solve the issue, increase the limit (temporarily) with
+    ```
+    sudo sysctl fs.inotify.max_user_instances=<LARGE VALUE>
+    ```
