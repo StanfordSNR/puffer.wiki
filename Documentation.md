@@ -414,8 +414,6 @@ virtual VideoFormat select_video_format() = 0;
           cc: bbr
     ```
 
-    These four algorithms will run on port 50000-50003; in general, on `ws_base_port`+0, `ws_base_port`+1, etc.
-
 ## Troubleshooting
 
 * Since Puffer's `notifier` leverages `inotify` to monitor file system events, the below error may occur if the file watch limit of `inotify` is too low:
