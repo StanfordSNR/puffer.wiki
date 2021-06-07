@@ -10,7 +10,7 @@ This documentation has been tested on Ubuntu 18.04 and 20.04.
     ```
     git clone https://github.com/StanfordSNR/puffer  
     cd puffer/
-    ./fetch_submodules.py
+    git submodule update --recursive --init
     ```
     
     Unless otherwise specified, all the relative paths in this documentation refer to locations relative to `puffer/`, which we assume resides in your home directory `~`.
@@ -36,10 +36,9 @@ This documentation has been tested on Ubuntu 18.04 and 20.04.
     liba52-dev
     ffmpeg
     cmake
-    libpqxx >= 7.0.0
     ```
 
-    `libpqxx` needs to be built from https://github.com/jtv/libpqxx.git. You may refer to `.travis.Dockerfile` for how we install the dependencies.
+    Two additional dependencies are required: 1) `libpqxx >= 7.0.0`, which needs to be built from https://github.com/jtv/libpqxx.git; 2) `libtorch`: download [libtorch-v1.8.1.cpu.zip](https://github.com/StanfordSNR/pytorch/releases/download/v1.8.1-puffer/libtorch-v1.8.1-cpu.zip) and unzip it into a folder `third_party/libtorch`.
 
 3. Puffer's media server normally uses a secure WebSocket to transmit video to clients, which would require an SSL certificate to establish the connection. For simplicity, let's compile a non-secure WebSocket server without the need of an SSL certificate.
 
