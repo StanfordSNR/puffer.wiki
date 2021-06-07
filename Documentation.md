@@ -19,10 +19,12 @@ This documentation has been tested on Ubuntu 18.04 and 20.04.
 
     ```
     automake
+    autoconf
     gcc >= 7.0
     g++ >= 7.0
     python3
     wget
+    zip
     libmpeg2-4-dev
     opus-tools
     libopus-dev
