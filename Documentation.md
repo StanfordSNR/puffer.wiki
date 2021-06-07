@@ -40,7 +40,7 @@ This documentation has been tested on Ubuntu 18.04 and 20.04.
     cmake
     ```
 
-    Two additional dependencies are required: 1) `libpqxx >= 7.0.0`, which needs to be built from https://github.com/jtv/libpqxx.git; 2) `libtorch`: download [libtorch-v1.8.1.cpu.zip](https://github.com/StanfordSNR/pytorch/releases/download/v1.8.1-puffer/libtorch-v1.8.1-cpu.zip) and unzip it into a folder `third_party/libtorch`.
+    Two additional dependencies are required: 1) `libpqxx >= 7.0.0`, which needs to be built from https://github.com/jtv/libpqxx.git; 2) `libtorch`: download [libtorch-v1.8.1.cpu.zip](https://github.com/StanfordSNR/pytorch/releases/download/v1.8.1-puffer/libtorch-v1.8.1-cpu.zip) and unzip it into a folder `third_party/libtorch`. You may also download libtorch from the [official website](https://pytorch.org/get-started/locally/), where you select "LTS", "Linux", "LibTorch", "C++/Java", "CPU", "cxx11 ABI".
 
 3. Puffer's media server normally uses a secure WebSocket to transmit video to clients, which would require an SSL certificate to establish the connection. For simplicity, let's compile a non-secure WebSocket server without the need of an SSL certificate.
 
