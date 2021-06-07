@@ -390,6 +390,8 @@ virtual VideoFormat select_video_format() = 0;
 
 ## About `settings.yml`
 
+* Both web and media servers will need to be restarted after a change is made to `settings.yml`.
+
 * The `experiments` section is used to specify a list of experiments to run; each will be automatically assigned a unique ID (`expt_id`) and saved in PostgreSQL. In each experiment, you may specify as `num_servers` the number of media server processes running that experiment, and its parameters in `fingerprint`. You can set an ABR algorithm in `abr`, which will instantiate the corresponding ABR object (`WebSocketClient::init_abr_algo()` in `src/media-server/ws_client.cc`); you can also specify a congestion control algorithm in `cc`, which will be passed as a string to `setsockopt(IPPROTO_TCP, TCP_CONGESTION, <cc>)`.
 
     Example: To start four media server processes, with two running `linear_bba/bbr` (must enable TCP BBR on the OS first), and the other two running `puffer_ttp/bbr` (must download the TTP model trained on 2/2/2019 from our website):
