@@ -58,7 +58,7 @@ Puffer's web server hosts the [website](https://puffer.stanford.edu) (including 
 1. Install pip3 (`python3-pip`) and use pip3 to install required Python modules:
 
     ```
-    pip3 install django psycopg2-binary influxdb
+    pip3 install django psycopg2-binary influxdb pyyaml matplotlib torch
     ```
     and then after `django` is installed, run
     ```
