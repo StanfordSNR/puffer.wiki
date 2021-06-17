@@ -55,7 +55,7 @@ This documentation has been tested on Ubuntu 18.04 and 20.04.
 ## Web server and media server
 Puffer's web server hosts the [website](https://puffer.stanford.edu) (including a JavaScript video client) and authenticates users. When an authenticated user starts playing a TV channel, the video client will establish a WebSocket connection to receive video from one of Puffer's media server, which runs one of a set of ABR or congestion control algorithms. Playing video locally through Puffer requires setting up both the web server and the media server.
 
-1. Install pip3 (`python3-pip`) and use pip3 to install the below Python modules (some are not required for following this documentation admittedly):
+1. Install pip3 (`python3-pip`) and use pip3 to install the below Python modules:
 
     ```
     pip3 install django psycopg2-binary influxdb pyyaml matplotlib torch flask
