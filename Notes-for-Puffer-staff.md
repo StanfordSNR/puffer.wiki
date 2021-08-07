@@ -23,6 +23,7 @@
 
     ```
     screen -S file-receiver
+    rm -rf /dev/shm/media  # must clean up old media files if there are
     cd ~/puffer/src/forwarder
     ./file_receiver 61000 /dev/shm/media/tmp/
     <detach from session>
@@ -159,7 +160,6 @@
     ```
     screen -S media-server
     cd ~/puffer/src/scripts
-    rm -rf /dev/shm/media  # must clean up old media files if there arehttps://github.com/StanfordSNR/puffer/wiki/_new
     ./run_servers_and_cl.py ../settings.yml --save-log
     <detach from session>
     ```
