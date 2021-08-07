@@ -1,6 +1,6 @@
 ###  Start Puffer for the first time
 
-1. Log into machine `tv-nuc`, and run
+1. Log into the machine `tv-nuc`, and run
 
     ```
     cd ~/puffer/src/scripts
@@ -18,7 +18,17 @@
     <detach from session>
     ```
     Channels can be distributed across encoding machines differently as needed.
-2. Log into each of the machines `puffer2`, `puffer3`, and `puffer4`, and run
+
+2. Log into the machine `puffer`, and run
+
+    ```
+    screen -S file-receiver
+    cd ~/puffer/src/forwarder
+    ./file_receiver 61000 /dev/shm/media/tmp/
+    <detach from session>
+    ```
+    
+3. Log into each of the machines `puffer2`, `puffer3`, and `puffer4`, and run
 
     ```
     cd ~/puffer/src/wrappers
@@ -144,17 +154,12 @@
     ```
     Only the `channels` section needs to be adapted for `puffer3` and `puffer4`. Note that the `remote_media_server` must match the `file_receiver` to be run on `puffer`.
 
-3. Log into machine `puffer`, and run
+4. Log into the machine `puffer`, and run
 
     ```
-    screen -S file-receiver
-    cd ~/puffer/src/forwarder
-    ./file_receiver 61000 /dev/shm/media/tmp/
-    <detach from session>
-    
     screen -S media-server
     cd ~/puffer/src/scripts
-    rm -rf /dev/shm/media  # must clean up old media files if there are
+    rm -rf /dev/shm/media  # must clean up old media files if there arehttps://github.com/StanfordSNR/puffer/wiki/_new
     ./run_servers_and_cl.py ../settings.yml --save-log
     <detach from session>
     ```
