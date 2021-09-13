@@ -144,7 +144,7 @@ Puffer's web server hosts the [website](https://puffer.stanford.edu) (including 
     ln -s ../../../../../third_party/dist-for-puffer/ src/portal/puffer/static/puffer/dist
     ```
 
-    Make sure you have fetched git submodules (`./fetch_submodules.py`) to access the latest `third_party/dist-for-puffer`.
+    Make sure you have fetched git submodules to access the latest `third_party/dist-for-puffer`.
 
 7. Start a development web server with
 
