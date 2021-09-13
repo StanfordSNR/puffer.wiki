@@ -19,13 +19,22 @@
     ```
     Channels can be distributed across encoding machines differently as needed.
 
-2. Log into the machine `puffer`, and run
+2. Log into the machine `puffer`, run
 
     ```
-    screen -S file-receiver
-    rm -rf /dev/shm/media  # must clean up old media files if there are
+    rm -rf /dev/shm/media  # must remove old files first if there are any
     cd ~/puffer/src/forwarder
-    ./file_receiver 61000 /dev/shm/media/tmp/
+
+    screen -S file-receiver2
+    ./file_receiver 61002 /dev/shm/media/tmp/
+    <detach from session>
+
+    screen -S file-receiver3
+    ./file_receiver 61003 /dev/shm/media/tmp/
+    <detach from session>
+
+    screen -S file-receiver4
+    ./file_receiver 61004 /dev/shm/media/tmp/
     <detach from session>
     ```
     
@@ -47,7 +56,7 @@
     media_dir: /dev/shm/media
     remote_media_server:
       host: 171.64.65.88
-      port: 61000
+      port: 61002
       media_dir: /dev/shm/media
     enable_logging: true
     influxdb_connection:
@@ -169,7 +178,7 @@
 1. Log into machine `tv-nuc`, stop and restart all `run_udp_to_tcp.py`.
 2. Log into machine `puffer`
     1. Remove the folder `/dev/shm/media`
-    2. Restart `file_receiver`
+    2. Restart `file_receiver2`, `file_receiver3`, and `file_receiver4`
 3. Log into each of the machines `puffer2`, `puffer3`, and `puffer4`, and run
     1. Remove the folder `/dev/shm/media`
     2. Restart `run_pipeline`
