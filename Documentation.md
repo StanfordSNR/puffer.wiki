@@ -358,8 +358,8 @@ For instance, if you would like to test longer videos, you can [download](https:
           - 128k
           - 64k
           - 32k
+        decoder_args: 0x21 0x24 1080i30 60 900 10248 --tcp 127.0.0.1:60000
     enable_logging: false
-    decoder_args: 0x21 0x24 1080i30 60 900 10248 --tcp 127.0.0.1:60000
     ```
 
 2. In one terminal, run
