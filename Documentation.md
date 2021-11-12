@@ -360,6 +360,7 @@ For instance, if you would like to test longer videos, you can [download](https:
           - 32k
         decoder_args: 0x21 0x24 1080i30 60 900 10248 --tcp 127.0.0.1:60000
     enable_logging: false
+    clean_ready_media: false
     ```
 
 2. In one terminal, run
@@ -372,6 +373,8 @@ For instance, if you would like to test longer videos, you can [download](https:
 3. Run `~/puffer/src/wrappers/run_pipeline leno.yml` in another terminal. `run_pipeline` will start a `decoder` process with the given `decoder_args`, such that the `decoder` connects to `127.0.0.1:60000` using TCP, and receives and decodes the `leno.ts` file transferred from `nc`.
 
 4. Wait for `run_pipeline` to stop printing messages to the terminal and kill both programs. Now the conversion completes and the folder `leno` works just like the other channels in the [TV clips](https://storage.googleapis.com/puffer-stanford-public/media-181230.tar.gz).
+
+   - *note:* if the .ts video is longer than 60s, then comment out the two `run_windowcleaner` lines in `run_pipeline.cc`. 
 
 5. To stream `leno` from Puffer's player page, modify `~/puffer/src/portal/puffer/templates/puffer/player.html` and add a new channel named `leno`. The encoding specs in `leno.yml` will also need to be copied into the primary `settings.yml`.
 
