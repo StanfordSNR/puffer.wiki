@@ -365,7 +365,7 @@ For instance, if you would like to test longer videos, you can [download](https:
 2. In one terminal, run
 
     ```
-    nc -l -p 60000 -q 0 < leno.ts
+    nc -l -p 60000 -q 1 < leno.ts
     ```
    which creates a `nc` process that listens on port 60000.
 
