@@ -244,7 +244,7 @@ Puffer's web server hosts the [website](https://puffer.stanford.edu) (including 
         present_delay_chunk: 300
     ```
 
-    where `enforce_moving_live_edge` allows for testing pre-recorded video (instead of live streaming), and the bitrate ladder of each channel must match what is pre-encoded in the media archive.
+    where `enforce_moving_live_edge` allows for testing pre-recorded video instead of live streaming; alternatively, set `live: false` to play a pre-recorded video from the beginning. The bitrate ladder of each channel must match what is pre-encoded in the media archive.
 
 9. Finally, run Puffer's media server with
 
@@ -351,6 +351,7 @@ For instance, if you would like to test longer videos, you can [download](https:
       - leno
     channel_configs:
       leno:
+        live: false
         video:
           1920x1080: [23]
           1280x720: [23]
