@@ -2,7 +2,7 @@
 
 As a production-grade system with a large codebase and more than 150,000 real users today, building Puffer locally is certainly a non-trivial task. You may want to focus only on the components that are of interest to you, and feel free to let us know in the [Google group](https://groups.google.com/forum/#!forum/puffer-stanford) if anything is not clear or what we can do to simplify the process.
 
-This documentation has been tested on Ubuntu 18.04 and 20.04.
+This documentation has been tested on Ubuntu 18.04, 20.04 and 22.04.
 
 ## Prerequisite compilation
 
