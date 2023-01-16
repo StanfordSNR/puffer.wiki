@@ -368,10 +368,10 @@ Below we encode a small `.ts` file [leno.ts](https://storage.googleapis.com/puff
 
 3. Run `~/puffer/src/wrappers/run_pipeline leno.yml` in a terminal, but note that it does not start encoding yet. The encoding will be triggered by each video or audio file *moved* into the folder `leno-show/working/video-raw` or `leno-show/working/audio-raw`, respectively. File copy or other events do not trigger encoding.
 
-   Since video encoding may easily overload the system (especially if all files are moved at once), it is recommended to pace the moving, e.g., run the following commands in a terminal to sleep for 2 seconds between two file movements:
+   Since video encoding may easily overload the system (especially if all files are moved at once), it is recommended to pace the moving, e.g., run the following commands in a terminal to sleep for `N` seconds between two file movements to avoid system overload (`N` depends on how many video qualities to encode, how many CPU cores are available, etc.):
    ```
    cd ~/leno-raw-video
-   for f in *.y4m; do echo $f; mv $f /home/ubuntu/leno-show/working/video-raw; sleep 2; done
+   for f in *.y4m; do echo $f; mv $f /home/ubuntu/leno-show/working/video-raw; sleep <N>; done
    ``` 
 
    Wait for the encoding to complete. Audio files might be okay to move at once. There should be better ways to move a new file only when the system is not overloaded. 
