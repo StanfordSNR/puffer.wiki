@@ -337,45 +337,46 @@ Puffer uses InfluxDB to record time-series data for analysis and monitoring purp
     Note that `enable_logging` is set to `true` now, and do **not** replace `INFLUXDB_PASSWORD` with your actual InfluxDB password (it is a string literal pointing Puffer to the environment variable). The `log_dir` must be the absolute path to `src/monitoring`, where you should see `*.conf` files such as `client_buffer.conf`. `src/monitoring/log_reporter.cc` uses these `*.conf` files to interpret the log data output by media servers (e.g., `client_buffer.1.log`), and asynchronously posts the data to InfluxDB.
 
 ## Encode recorded video for streaming
-Besides the provided [TV clips](https://storage.googleapis.com/puffer-stanford-public/media-181230.tar.gz), you may encode any other video into the format and folder hierarchy accepted by Puffer. However, Puffer only provides the scripts for converting `.ts` ([MPEG transport stream](https://en.wikipedia.org/wiki/MPEG_transport_stream)) files.
+Besides the provided [TV clips](https://storage.googleapis.com/puffer-stanford-public/media-181230.tar.gz), you may encode any other videos into the format and folder hierarchy accepted by Puffer. Nonetheless, Puffer only provides code for encoding `.ts` ([MPEG transport stream](https://en.wikipedia.org/wiki/MPEG_transport_stream)) files.
 
-For instance, if you would like to test longer videos, you can [download](https://storage.googleapis.com/puffer-stanford-public/ts-10m-210516.tar.gz) the additional .ts files we collected, where each .ts file is 10 minutes long. Before doing that though, we encourage you to download a smaller .ts file [leno.ts](https://storage.googleapis.com/puffer-stanford-public/leno.ts) and follow the steps below first.
+Below we encode a small `.ts` file [leno.ts](https://storage.googleapis.com/puffer-stanford-public/leno.ts) as an example. Longer videos can be download [here](https://storage.googleapis.com/puffer-stanford-public/ts-10m-210516.tar.gz), where each `.ts` file is 10 minutes long.
 
-1. Suppose that we want to convert leno.ts into the directory `/home/ubuntu/leno-show`, for which we need to create a YAML file `leno.yml` first. We specify in the YAML file that we would like to encode `leno.ts` into two video qualities and three audio qualities.
+1. Create two empty folders, e.g., `~/leno-raw-video` and `~/leno-raw-audio`. Decode `leno.ts` using the command below and wait for its completion:
+   ```
+   ~/puffer/src/atsc/decoder 0x21 0x24 1080i30 60 900 10248 ~/leno-raw-video ~/leno-raw-audio < leno.ts
+   ```
+   The 6 arguments following `decoder` are different for each channel, and can be found [here](https://github.com/StanfordSNR/puffer/wiki/Notes-for-Puffer-staff) (search for `decoder_args`).
 
-    The `decoder_args` stores the arguments that are going to be passed to `decoder` (check out its usage). The `decoder_args` we are using for the six channels in production can be found in the settings.yml [here](https://github.com/StanfordSNR/puffer/wiki/Notes-for-Puffer-staff), and you only need to change the IP address after `--tcp` to 127.0.0.1 in order to encode a channel's .ts file locally.
-
+2. Create a YAML file `leno.yml` to indicate encoding settings, e.g., output directory `/home/ubuntu/leno-show`, two video and audio qualities, not live streaming, no logging, no cleaning of encoded ("ready") media, no decoder (since step #1 has run the decoder):
     ```
     media_dir: /home/ubuntu/leno-show
     channels:
       - leno
     channel_configs:
       leno:
-        live: false
         video:
           1920x1080: [23]
           1280x720: [23]
         audio:
           - 128k
           - 64k
-          - 32k
-        decoder_args: 0x21 0x24 1080i30 60 900 10248 --tcp 127.0.0.1:60000
+        live: false
     enable_logging: false
     clean_ready_media: false
+    decoder: false
     ```
 
-2. In one terminal, run
+3. Run `~/puffer/src/wrappers/run_pipeline leno.yml` in a terminal, but note that it does not start encoding yet. The encoding will be triggered by each video or audio file *moved* into the folder `leno-show/working/video-raw` or `leno-show/working/audio-raw`, respectively. File copy or other events do not trigger encoding.
 
-    ```
-    nc -l -p 60000 -q 1 < leno.ts
-    ```
-   which creates a `nc` process that listens on port 60000.
+   Since video encoding may easily overload the system (especially if all files are moved at once), it is recommended to pace the moving, e.g., run the following commands in a terminal to sleep for 2 seconds between two file movements:
+   ```
+   cd ~/leno-raw-video
+   for f in *.y4m; do echo $f; mv $f /home/ubuntu/leno-show/working/video-raw; sleep 2; done
+   ``` 
 
-3. Run `~/puffer/src/wrappers/run_pipeline leno.yml` in another terminal. `run_pipeline` will start a `decoder` process with the given `decoder_args`, such that the `decoder` connects to `127.0.0.1:60000` using TCP, and receives and decodes the `leno.ts` file transferred from `nc`.
+   Wait for the encoding to complete. Audio files might be okay to move at once. There should be better ways to move a new file only when the system is not overloaded. 
 
-4. Wait for `run_pipeline` to stop printing messages to the terminal and kill both programs. Now the conversion completes and the folder `leno` works just like the other channels in the [TV clips](https://storage.googleapis.com/puffer-stanford-public/media-181230.tar.gz).
-
-5. To stream `leno` from Puffer's player page, modify `~/puffer/src/portal/puffer/templates/puffer/player.html` and add a new channel named `leno`. The encoding specs in `leno.yml` will also need to be copied into the primary `settings.yml`.
+4. To stream `leno-show` from Puffer's player page, modify `~/puffer/src/portal/puffer/templates/puffer/player.html` and add a new channel named `leno`. The encoding specs in `leno.yml` will also need to be copied into the primary `settings.yml`.
 
 # Use live feeds for streaming
 Streaming live feeds is more complex. You will need to have your live feeds output transport stream in real time to our `decoder` program. Instead of piping a `.ts` file into the `decoder` as described above, the `decoder` also takes an optional parameter `--tcp <IP>:<port>`, where the IP and port are the address from which it is able to read the transport stream in real time over a TCP connection.
