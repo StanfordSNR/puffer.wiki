@@ -168,8 +168,8 @@
 
     ```
     screen -S media-server
-    cd ~/puffer/src/scripts
-    ./run_servers_and_cl.py ../settings.yml --save-log
+    cd ~/puffer/src/media-server
+    ./run_servers.py ../settings.yml
     <detach from session>
     ```
 
