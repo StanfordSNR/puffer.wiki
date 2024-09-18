@@ -6,11 +6,11 @@
     cd ~/puffer/src/scripts
 
     screen -S puffer2
-    ./run_udp_to_tcp.py abc nbc fox
+    ./run_udp_to_tcp.py kron nbc fox
     <detach from session>
 
     screen -S puffer3
-    ./run_udp_to_tcp.py cw
+    ./run_udp_to_tcp.py kpyx abc
     <detach from session>
 
     screen -S puffer4
@@ -191,12 +191,14 @@
 
 1. Log into machine `tv-nuc` and run each of the command below for sufficiently long
     ```
-    nc -u -l 50002 > nbc.ts
-    nc -u -l 50003 > fox.ts
-    nc -u -l 50005 > cw.ts
-    nc -u -l 50006 > cbs.ts
-    nc -u -l 50007 > pbs.ts
-    nc -u -l 50008 > abc.ts
+    nc -u -l 10.0.0.1 50001 > kgo-abc.ts
+    nc -u -l 10.0.0.1 50002 > kntv-nbc.ts
+    nc -u -l 10.0.0.1 50003 > ktvu-fox.ts
+    nc -u -l 10.0.0.1 50004 > kron-cw.ts
+    nc -u -l 10.0.0.1 50005 > kpyx-cw.ts
+    nc -u -l 10.0.0.1 50006 > kpix-cbs.ts
+    nc -u -l 10.0.0.1 50007 > kqed-pbs.ts
+    nc -u -l 10.0.0.1 50008 > kdtv-univision.ts
     ```
 2. Use FFmpeg to trim the video to a desired length, e.g.,
     ```
