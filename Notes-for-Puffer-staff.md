@@ -26,15 +26,15 @@
     cd ~/puffer/src/forwarder
 
     screen -S file-receiver2
-    ./file_receiver 61002 /dev/shm/media/tmp/
+    ./file_receiver 61002 /dev/shm/media/tmp2/
     <detach from session>
 
     screen -S file-receiver3
-    ./file_receiver 61003 /dev/shm/media/tmp/
+    ./file_receiver 61003 /dev/shm/media/tmp3/
     <detach from session>
 
     screen -S file-receiver4
-    ./file_receiver 61004 /dev/shm/media/tmp/
+    ./file_receiver 61004 /dev/shm/media/tmp4/
     <detach from session>
     ```
     
