@@ -26,15 +26,15 @@
     cd ~/puffer/src/forwarder
 
     screen -S file-receiver2
-    ./file_receiver 61002 /dev/shm/media/tmp2/
+    ./file_receiver 61002 /dev/shm/media/tmp2/ 171.64.65.117 > conn-61002.log
     <detach from session>
 
     screen -S file-receiver3
-    ./file_receiver 61003 /dev/shm/media/tmp3/
+    ./file_receiver 61003 /dev/shm/media/tmp3/ 171.64.65.140 > conn-61003.log
     <detach from session>
 
     screen -S file-receiver4
-    ./file_receiver 61004 /dev/shm/media/tmp4/
+    ./file_receiver 61004 /dev/shm/media/tmp4/ 171.64.65.144 > conn-61004.log
     <detach from session>
     ```
     
