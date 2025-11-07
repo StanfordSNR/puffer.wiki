@@ -43,8 +43,7 @@
     ```
     cd ~/puffer/src/wrappers
     screen -S pipeline
-    rm -rf /dev/shm/media  # must clean up old media files if there are
-    ./run_pipeline ../settings.yml
+    rm -rf /dev/shm/media ; ./run_pipeline ../settings.yml
     <detach from session>
     ```
     Each machine must have the correct `settings.yml`. E.g., to encode `abc`, `nbc`, and `fox` on `puffer2`:
