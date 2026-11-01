@@ -168,7 +168,7 @@
     ```
     screen -S media-server
     cd ~/puffer/src/media-server
-    ./run_servers.py ../settings.yml
+    ./run_servers ../settings.yml
     <detach from session>
     ```
 
